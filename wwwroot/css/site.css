@@ -1,0 +1,172 @@
+/* NewsPortal – газетний стиль: кремовий «папір», чорний друк, червоний акцент, тонкі лінійки */
+:root {
+    --paper: #fbf9f4;
+    --white: #ffffff;
+    --ink: #161616;
+    --ink-2: #3a3a3a;
+    --muted: #6b6b6b;
+    --line: #dcd6c8;
+    --rule: #161616;
+    --red: #c8102e;
+    --red-dark: #9e0c24;
+    --red-soft: #fbe7ea;
+    --ok: #1f6f43;
+    --ok-soft: #e4f2ea;
+    --info-soft: #eef2f7;
+    --serif: Georgia, "Times New Roman", "PT Serif", Cambria, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --bs-body-color: var(--ink);
+    --bs-link-color-rgb: 22, 22, 22;
+    --bs-link-hover-color-rgb: 200, 16, 46;
+}
+
+html { font-size: 15px; }
+@media (min-width: 768px) { html { font-size: 16px; } }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5 { font-family: var(--serif); color: var(--ink); font-weight: 700; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; color: var(--red); }
+
+/* ---------- Шапка ---------- */
+.site-header { background: var(--white); }
+.topbar { background: var(--ink); color: #e8e8e8; font-size: .82rem; padding: .35rem 0; }
+.topbar .today { letter-spacing: .02em; display: inline-block; }
+.topbar .today::first-letter { text-transform: uppercase; }
+.top-link { color: #e8e8e8; }
+.top-link:hover { color: #fff; }
+.masthead { text-align: center; padding: 1.1rem 0 .7rem; }
+.logo { font-family: var(--serif); font-size: 2.9rem; font-weight: 700; color: var(--ink) !important; letter-spacing: -.02em; line-height: 1; }
+.logo span { color: var(--red); }
+.logo:hover { text-decoration: none; }
+.logo-sm { font-size: 1.6rem; }
+.tagline { font-family: var(--serif); font-style: italic; color: var(--muted); margin-top: .35rem; font-size: .95rem; }
+.news-nav { border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding: 0; background: var(--white); position: sticky; top: 0; z-index: 1020; }
+.news-nav .nav-link { color: var(--ink) !important; font-weight: 600; font-size: .86rem; padding: .6rem .6rem !important; white-space: nowrap; text-transform: uppercase; letter-spacing: .03em; border-bottom: 3px solid transparent; }
+.news-nav .nav-link:hover { color: var(--red) !important; text-decoration: none; }
+.news-nav .nav-link.active { color: var(--red) !important; border-bottom-color: var(--red); }
+.nav-extra .nav-link { color: var(--muted) !important; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.news-nav .navbar-toggler { margin: .4rem 0; border-color: var(--ink); }
+.user-chip { color: #fff; white-space: nowrap; }
+.role-tag { background: var(--red); color: #fff; border-radius: 2px; font-size: .66rem; padding: .1rem .35rem; margin-left: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+
+/* ---------- Кнопки ---------- */
+.btn { border-radius: 2px; font-weight: 600; }
+.btn-red, .btn-accent { background: var(--red); border: 1px solid var(--red); color: #fff; }
+.btn-red:hover, .btn-red:focus, .btn-accent:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+.btn-outline-red { border: 1px solid var(--red); color: var(--red); background: transparent; }
+.btn-outline-red:hover { background: var(--red); color: #fff; }
+.btn-ink { background: var(--ink); border: 1px solid var(--ink); color: #fff; }
+.btn-ink:hover, .btn-ink:focus { background: #000; color: #fff; }
+.btn-outline-ink, .btn-outline-accent { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
+.btn-outline-ink:hover, .btn-outline-accent:hover { background: var(--ink); color: #fff; }
+.btn-top { border: 1px solid #777; color: #fff; padding: .1rem .55rem; font-size: .8rem; }
+.btn-top:hover { background: #fff; color: var(--ink); }
+.topbar .btn-red { padding: .1rem .55rem; font-size: .8rem; }
+
+/* ---------- Заголовки розділів ---------- */
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .6rem;
+    border-bottom: 2px solid var(--rule); padding-bottom: .5rem; margin-bottom: 1.2rem; }
+.section-head h1 { font-size: 1.9rem; margin: 0; }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: var(--red); font-weight: 700; }
+
+/* ---------- Картки статей ---------- */
+.news-card { background: var(--white); border-top: 3px solid var(--ink); padding: 1rem 1.1rem; display: flex; flex-direction: column; }
+.news-card.is-new { border-top-color: var(--red); }
+.card-meta { display: flex; align-items: center; gap: .5rem; }
+.rubric-link { color: var(--red) !important; text-transform: uppercase; font-size: .74rem; font-weight: 700; letter-spacing: .08em; }
+.news-card .card-title { font-size: 1.2rem; line-height: 1.3; margin: .45rem 0 .5rem; }
+.news-card .card-title a, .lead-story h1 a, .lead-story h2 a { color: var(--ink); }
+.news-card .card-title a:hover, .lead-story a:hover { color: var(--red); }
+.card-lead { color: var(--ink-2); font-size: .95rem; margin-bottom: .8rem; }
+.card-foot { margin-top: auto; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+    font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: .5rem; }
+.badge-new { display: inline-block; background: var(--red); color: #fff; font-size: .68rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .08em; padding: .12rem .45rem; border-radius: 2px; vertical-align: middle; margin-right: .3rem; }
+
+.lead-story { background: var(--white); padding: 1.4rem 1.5rem; border-top: 4px solid var(--red); }
+.lead-story h1 { font-size: 2.3rem; line-height: 1.15; margin: .3rem 0 .7rem; }
+.lead-story h2 { font-size: 1.7rem; line-height: 1.2; margin: .4rem 0 .6rem; }
+.lead-story.big .card-lead { font-size: 1.12rem; font-family: var(--serif); }
+
+/* ---------- Бокові блоки ---------- */
+.side-block { background: var(--white); padding: 1rem 1.1rem; border-top: 3px solid var(--ink); }
+.side-title { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; margin-bottom: .5rem; }
+.side-item { display: block; padding: .5rem 0; border-bottom: 1px dotted var(--line); color: var(--ink); font-weight: 600; line-height: 1.3; }
+.side-item:last-of-type { border-bottom: 0; }
+.side-date { display: block; font-size: .74rem; color: var(--muted); font-weight: 400; }
+.top-list { counter-reset: top; list-style: none; padding: 0; margin: 0; }
+.top-list li { counter-increment: top; position: relative; padding: .55rem 0 .55rem 2.3rem; border-bottom: 1px dotted var(--line); }
+.top-list li:last-child { border-bottom: 0; }
+.top-list li::before { content: counter(top); position: absolute; left: 0; top: .35rem; font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--red); line-height: 1; }
+.top-list a { color: var(--ink); font-weight: 600; line-height: 1.3; }
+.rubric-row { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px dotted var(--line); color: var(--ink); font-weight: 600; }
+.rubric-row:hover { color: var(--red); text-decoration: none; }
+.rubric-row .count { background: var(--paper); border: 1px solid var(--line); font-size: .75rem; padding: 0 .45rem; border-radius: 2px; color: var(--muted); }
+.rubric-chip { border: 1px solid var(--ink); padding: .25rem .7rem; color: var(--ink); font-weight: 600; }
+.rubric-chip:hover { background: var(--ink); color: #fff; text-decoration: none; }
+.rubric-head { border-bottom: 3px double var(--rule); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.rubric-head h1 { font-size: 2.6rem; margin: .1rem 0 .3rem; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.stat-box { background: var(--white); border: 1px solid var(--line); padding: .7rem; text-align: center; }
+.stat-box .num { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--red); }
+.stat-box .lbl { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- Сторінка статті ---------- */
+.article-full .article-title { font-size: 2.4rem; line-height: 1.15; margin-bottom: .8rem; }
+.article-lead { font-family: var(--serif); font-size: 1.25rem; color: var(--ink-2); font-style: italic; }
+.article-byline { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .85rem; color: var(--muted);
+    border-top: 1px solid var(--rule); border-bottom: 1px solid var(--line); padding: .5rem 0; margin: 1rem 0 1.4rem; }
+.article-body p { font-family: var(--serif); font-size: 1.12rem; line-height: 1.75; margin-bottom: 1.1rem; }
+.article-body p:first-child { display: flow-root; }
+.article-body p:first-child::first-letter { float: left; font-size: 3.4rem; line-height: .9; padding: .25rem .5rem 0 0; color: var(--red); font-weight: 700; }
+.read-box { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--ink); padding: .8rem 1rem; font-size: .9rem; }
+.admin-box { background: #fff8e6; border: 1px dashed #c9a227; padding: 1rem; }
+.admin-title { font-weight: 700; text-transform: uppercase; font-size: .75rem; letter-spacing: .1em; color: #8a6d00; margin-bottom: .5rem; }
+
+/* ---------- Коментарі ---------- */
+.comments h2 { border-bottom: 2px solid var(--rule); padding-bottom: .4rem; }
+.comment { background: var(--white); border: 1px solid var(--line); padding: .7rem .9rem; margin-bottom: .6rem; }
+.comment.mine { border-left: 3px solid var(--red); }
+.comment-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .25rem; }
+.comment-text { white-space: pre-line; }
+.mine-tag { background: var(--red-soft); color: var(--red); font-size: .7rem; padding: 0 .35rem; font-weight: 700; text-transform: uppercase; }
+
+/* ---------- Таблиці, фільтри, пагінація ---------- */
+.filter-bar { background: var(--white); border: 1px solid var(--line); padding: .7rem .8rem; margin-left: 0; margin-right: 0; }
+.news-table { background: var(--white); }
+.news-table thead th { border-bottom: 2px solid var(--rule); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+.news-table thead a { color: var(--ink); }
+.news-table tr.row-new td { background: #fff5f6; }
+.sort-links a { color: var(--muted); }
+.sort-links a.active { color: var(--red); font-weight: 700; }
+.pagination .page-link { color: var(--ink); border-radius: 0 !important; border-color: var(--line); }
+.pagination .page-item.active .page-link { background: var(--ink); border-color: var(--ink); color: #fff; }
+.empty-box { background: var(--white); border: 1px dashed var(--line); padding: 2rem; text-align: center; }
+.breadcrumb a { color: var(--muted); }
+
+/* ---------- Повідомлення та форми ---------- */
+.note { padding: .75rem 1rem; border-left: 4px solid; margin-bottom: 1rem; position: relative; background: var(--white); }
+.note .btn-close { position: absolute; top: .7rem; right: .8rem; }
+.note-ok { border-color: var(--ok); background: var(--ok-soft); }
+.note-err { border-color: var(--red); background: var(--red-soft); }
+.note-info { border-color: var(--ink); background: var(--info-soft); }
+.paper-card { background: var(--white); border: 1px solid var(--line); border-radius: 0; border-top: 3px solid var(--ink); }
+.form-control, .form-select { border-radius: 2px; }
+.form-control:focus, .form-select:focus { border-color: var(--ink); box-shadow: 0 0 0 .2rem rgba(22, 22, 22, .12); }
+.form-label.required::after { content: " *"; color: var(--red); }
+.input-validation-error { border-color: var(--red) !important; }
+.status-code { color: var(--red); font-family: var(--serif); }
+
+/* ---------- Підвал ---------- */
+.site-footer { background: var(--ink); color: #c9c9c9; border-top: 4px solid var(--red); }
+.site-footer a { color: #fff; }
+.site-footer .logo { color: #fff !important; }
+.foot-title { font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: #fff; margin-bottom: .4rem; }
+
+@media (max-width: 991px) {
+    .logo { font-size: 2.2rem; }
+    .lead-story h1, .article-full .article-title { font-size: 1.8rem; }
+}

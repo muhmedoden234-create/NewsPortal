@@ -1,0 +1,11 @@
+@model Rubric
+<div class="mb-3">
+    <label asp-for="Name" class="form-label required"></label>
+    <input asp-for="Name" class="form-control" maxlength="50" />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3" maxlength="300"></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>

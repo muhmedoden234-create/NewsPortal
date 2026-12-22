@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model NewsPortal.Pages.Articles.DeleteModel
+@{
+    ViewData["Title"] = "Видалення статті";
+    var a = Model.Article;
+}
+<div class="section-head"><h1>Видалити статтю?</h1></div>
+<div class="paper-card card border-danger"><div class="card-body p-4">
+    <p class="lead mb-3">Ви збираєтеся видалити статтю <strong>«@a.Title»</strong>. Цю дію не можна скасувати.</p>
+    <dl class="row mb-3">
+        <dt class="col-sm-3">Рубрика</dt><dd class="col-sm-9">@a.RubricName</dd>
+        <dt class="col-sm-3">Автор</dt><dd class="col-sm-9">@a.Author</dd>
+        <dt class="col-sm-3">Дата публікації</dt><dd class="col-sm-9">@a.PublishDate.Ua()</dd>
+        <dt class="col-sm-3">Перегляди</dt><dd class="col-sm-9">@a.Views.ViewsText()</dd>
+        <dt class="col-sm-3">Коментарі</dt><dd class="col-sm-9">@Model.CommentCount.CommentsWord()@(Model.CommentCount > 0 ? " – буде видалено разом зі статтею" : "")</dd>
+    </dl>
+    <form method="post">
+        <input type="hidden" asp-for="RowVersion" />
+        <button type="submit" class="btn btn-danger">Так, видалити</button>
+        <a asp-page="Details" asp-route-id="@a.Id" class="btn btn-outline-ink">Скасувати</a>
+    </form>
+</div></div>

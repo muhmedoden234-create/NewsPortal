@@ -1,0 +1,45 @@
+@page
+@model NewsPortal.Pages.Rubrics.IndexModel
+@{
+    ViewData["Title"] = "Рубрики";
+}
+<div class="section-head">
+    <h1>Рубрики</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-sm btn-red" asp-page="Create">+ Нова рубрика</a>
+    }
+</div>
+<div class="table-responsive">
+    <table class="table news-table align-middle">
+        <thead>
+            <tr>
+                <th>Рубрика</th>
+                <th>Опис</th>
+                <th class="text-end">Статей</th>
+                <th class="text-end">Переглядів</th>
+                <th>Остання публікація</th>
+                @if (User.IsInRole("Admin")) { <th></th> }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Rows)
+            {
+                <tr>
+                    <td><a asp-page="Info" asp-route-rubric="@r.Name" class="fw-semibold">@r.Name</a></td>
+                    <td class="small text-muted">@r.Description</td>
+                    <td class="text-end">@r.ArticleCount</td>
+                    <td class="text-end">@r.TotalViews.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("uk-UA"))</td>
+                    <td>@(r.LastPublished?.Ua() ?? "–")</td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td class="text-nowrap text-end">
+                            <a asp-page="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-outline-ink">Змінити</a>
+                            <a asp-page="Delete" asp-route-id="@r.Id" class="btn btn-sm btn-outline-red">Видалити</a>
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

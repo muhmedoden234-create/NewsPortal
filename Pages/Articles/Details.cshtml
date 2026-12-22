@@ -1,0 +1,136 @@
+@page "{id:int}"
+@model NewsPortal.Pages.Articles.DetailsModel
+@{
+    ViewData["Title"] = Model.Article.Title;
+    var a = Model.Article;
+    bool signedIn = User.Identity?.IsAuthenticated == true;
+}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a asp-page="/Index">Головна</a></li>
+        <li class="breadcrumb-item"><a asp-page="/Rubrics/Info" asp-route-rubric="@a.RubricName">@a.RubricName</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Стаття №@a.Id</li>
+    </ol>
+</nav>
+
+<div class="row g-5">
+    <article class="col-lg-8 article-full">
+        <div class="card-meta mb-2">
+            <a asp-page="/Rubrics/Info" asp-route-rubric="@a.RubricName" class="rubric-link">@a.RubricName</a>
+            @if (a.IsNew) { <span class="badge-new">Нове</span> }
+        </div>
+        <h1 class="article-title" id="article-title">@a.Title</h1>
+        @if (!string.IsNullOrEmpty(a.Lead))
+        {
+            <p class="article-lead">@a.Lead</p>
+        }
+        <div class="article-byline">
+            <span>Автор: <strong>@a.Author</strong></span>
+            <span>@a.PublishDate.UaLong()</span>
+            <span id="views">👁 @a.Views.ViewsText()</span>
+            <span>💬 @Model.Comments.Count.CommentsWord()</span>
+        </div>
+
+        <div class="article-body">
+            @foreach (var p in a.Paragraphs)
+            {
+                <p>@p</p>
+            }
+        </div>
+
+        <form method="post" asp-page-handler="View" asp-route-id="@a.Id" class="read-box">
+            <span>Прочитали статтю? Позначте – це допоможе визначити найпопулярніші новини.</span>
+            <button type="submit" class="btn btn-sm btn-ink" id="btn-view">👁 Прочитано (+1 перегляд)</button>
+        </form>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="admin-box mt-4">
+                <div class="admin-title">Панель редактора</div>
+                <form method="post" asp-route-id="@a.Id" class="row g-2 align-items-start" id="title-form">
+                    <div class="col-md-9">
+                        <label asp-for="NewTitle" class="form-label small mb-1"></label>
+                        <input asp-for="NewTitle" class="form-control form-control-sm" />
+                        <span asp-validation-for="NewTitle" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                        <label class="form-label small mb-1 d-none d-md-block">&nbsp;</label>
+                        <button type="submit" class="btn btn-sm btn-ink">Змінити заголовок</button>
+                    </div>
+                </form>
+                <div class="d-flex gap-2 mt-3">
+                    <a asp-page="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-ink">Редагувати статтю</a>
+                    <a asp-page="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-red">Видалити</a>
+                </div>
+            </div>
+        }
+
+        <section id="comments" class="comments mt-5">
+            <h2 class="h4">Коментарі <span class="text-muted">(@Model.Comments.Count)</span></h2>
+
+            @if (Model.Comments.Count == 0)
+            {
+                <p class="text-muted">Коментарів ще немає. Будьте першим!</p>
+            }
+            @foreach (var c in Model.Comments)
+            {
+                bool mine = c.UserId == Model.CurrentUserId;
+                <div class="comment @(mine ? "mine" : "")" id="c@(c.Id)">
+                    <div class="comment-head">
+                        <strong>@c.DisplayName</strong>
+                        @if (mine) { <span class="mine-tag">ваш</span> }
+                        <span class="text-muted small">@c.CreatedAt.UaTime()</span>
+                        @if (mine)
+                        {
+                            <form method="post" asp-page-handler="DeleteComment" asp-route-id="@a.Id" asp-route-commentId="@c.Id"
+                                  class="ms-auto" onsubmit="return confirm('Видалити ваш коментар?');">
+                                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Видалити</button>
+                            </form>
+                        }
+                    </div>
+                    <div class="comment-text">@c.Text</div>
+                </div>
+            }
+
+            @if (signedIn)
+            {
+                <form method="post" asp-page-handler="Comment" asp-route-id="@a.Id" class="comment-form mt-3" id="comment-form">
+                    <label asp-for="CommentText" class="form-label fw-semibold"></label>
+                    <textarea asp-for="CommentText" class="form-control" rows="3" maxlength="1000"
+                              placeholder="Ваша думка про статтю…"></textarea>
+                    <span asp-validation-for="CommentText" class="text-danger small d-block"></span>
+                    <button type="submit" class="btn btn-red btn-sm mt-2">Надіслати коментар</button>
+                </form>
+            }
+            else
+            {
+                <div class="note note-info mt-3">
+                    Щоб залишити коментар, <a asp-page="/Account/Login" asp-route-returnUrl="@Url.Page("Details", new { id = a.Id })">увійдіть</a>
+                    або <a asp-page="/Account/Register">зареєструйтеся</a>.
+                </div>
+            }
+        </section>
+    </article>
+
+    <aside class="col-lg-4">
+        <div class="side-block">
+            <div class="side-title">Ще в рубриці «@a.RubricName»</div>
+            @if (Model.Related.Count == 0)
+            {
+                <p class="small text-muted mb-0">Інших статей у рубриці поки немає.</p>
+            }
+            @foreach (var r in Model.Related)
+            {
+                <a class="side-item" asp-page="Details" asp-route-id="@r.Id">
+                    <span class="side-date">@r.PublishDate.Ua()</span>
+                    <span>@r.Title</span>
+                </a>
+            }
+            <a class="small d-block mt-2" asp-page="/Rubrics/Info" asp-route-rubric="@a.RubricName">Усі статті рубрики →</a>
+        </div>
+    </aside>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

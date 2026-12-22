@@ -1,0 +1,26 @@
+@page
+@model NewsPortal.Pages.Comments.MyModel
+@{
+    ViewData["Title"] = "Мої коментарі";
+}
+<div class="section-head"><h1>Мої коментарі</h1><span class="text-muted">@Model.Comments.Count.CommentsWord()</span></div>
+@if (Model.Comments.Count == 0)
+{
+    <div class="empty-box">
+        <p class="mb-0">Ви ще не коментували статті. <a asp-page="/Articles/Index">Перейти до стрічки</a></p>
+    </div>
+}
+@foreach (var c in Model.Comments)
+{
+    <div class="comment mine">
+        <div class="comment-head">
+            <a asp-page="/Articles/Details" asp-route-id="@c.ArticleId" class="fw-semibold">@c.Article?.Title</a>
+            <span class="text-muted small">@c.CreatedAt.UaTime()</span>
+            <form method="post" asp-page-handler="Delete" asp-route-commentId="@c.Id" class="ms-auto"
+                  onsubmit="return confirm('Видалити коментар?');">
+                <button type="submit" class="btn btn-link btn-sm text-danger p-0">Видалити</button>
+            </form>
+        </div>
+        <div class="comment-text">@c.Text</div>
+    </div>
+}

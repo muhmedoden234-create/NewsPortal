@@ -1,0 +1,45 @@
+@model Article
+@{
+    var rubrics = (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewData["Rubrics"]!;
+}
+<input type="hidden" asp-for="RowVersion" />
+<div class="row g-3">
+    <div class="col-12">
+        <label asp-for="Title" class="form-label required"></label>
+        <input asp-for="Title" class="form-control" maxlength="200" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="RubricId" class="form-label required"></label>
+        <select asp-for="RubricId" asp-items="rubrics" class="form-select">
+            <option value="0">– оберіть рубрику –</option>
+        </select>
+        <span asp-validation-for="RubricId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Author" class="form-label required"></label>
+        <input asp-for="Author" class="form-control" maxlength="80" />
+        <span asp-validation-for="Author" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="PublishDate" class="form-label required"></label>
+        <input asp-for="PublishDate" type="date" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="PublishDate" class="text-danger small"></span>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Views" class="form-label"></label>
+        <input asp-for="Views" type="number" min="0" class="form-control" />
+        <span asp-validation-for="Views" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Lead" class="form-label"></label>
+        <textarea asp-for="Lead" class="form-control" rows="2" maxlength="400"></textarea>
+        <span asp-validation-for="Lead" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Body" class="form-label required"></label>
+        <textarea asp-for="Body" class="form-control" rows="9"></textarea>
+        <div class="form-text">Кожен новий рядок – окремий абзац.</div>
+        <span asp-validation-for="Body" class="text-danger small"></span>
+    </div>
+</div>

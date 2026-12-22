@@ -1,0 +1,65 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Головна";
+    var top = Model.Latest.FirstOrDefault();
+    var next = Model.Latest.Skip(1).ToList();
+}
+@if (top == null)
+{
+    <div class="empty-box"><p class="mb-0">Статей ще немає.</p></div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <article class="lead-story big">
+                <div class="card-meta mb-2">
+                    <a asp-page="/Rubrics/Info" asp-route-rubric="@top.RubricName" class="rubric-link">@top.RubricName</a>
+                    @if (top.IsNew) { <span class="badge-new">Нове</span> }
+                </div>
+                <h1><a asp-page="/Articles/Details" asp-route-id="@top.Id">@top.Title</a></h1>
+                <p class="card-lead">@top.Lead</p>
+                <div class="card-foot"><span>@top.Author</span><span>@top.PublishDate.UaLong() · 👁 @top.Views</span></div>
+            </article>
+            <div class="row row-cols-1 row-cols-md-2 g-4 mt-1">
+                @foreach (var a in next)
+                {
+                    <div class="col"><partial name="_ArticleCard" model="a" /></div>
+                }
+            </div>
+            <div class="text-center mt-4">
+                <a asp-page="/Articles/Index" class="btn btn-outline-ink">Уся стрічка новин →</a>
+            </div>
+        </div>
+        <aside class="col-lg-4">
+            <div class="side-block mb-4">
+                <div class="side-title">Найпопулярніше</div>
+                <ol class="top-list">
+                    @foreach (var a in Model.Popular)
+                    {
+                        <li>
+                            <a asp-page="/Articles/Details" asp-route-id="@a.Id">@a.Title</a>
+                            <span class="side-date">@a.RubricName · 👁 @a.Views.ViewsText()</span>
+                        </li>
+                    }
+                </ol>
+            </div>
+            <div class="side-block mb-4">
+                <div class="side-title">Рубрики</div>
+                @foreach (var r in Model.Rubrics)
+                {
+                    <a class="rubric-row" asp-page="/Rubrics/Info" asp-route-rubric="@r.Name">
+                        <span>@r.Name</span><span class="count">@r.ArticleCount</span>
+                    </a>
+                }
+            </div>
+            <div class="stat-grid">
+                <div class="stat-box"><div class="num">@Model.Stats.Articles</div><div class="lbl">статей</div></div>
+                <div class="stat-box"><div class="num">@Model.Stats.Rubrics</div><div class="lbl">рубрик</div></div>
+                <div class="stat-box"><div class="num">@Model.Stats.TotalViews.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("uk-UA"))</div><div class="lbl">переглядів</div></div>
+                <div class="stat-box"><div class="num">@Model.Stats.NewToday</div><div class="lbl">нових сьогодні</div></div>
+            </div>
+        </aside>
+    </div>
+}

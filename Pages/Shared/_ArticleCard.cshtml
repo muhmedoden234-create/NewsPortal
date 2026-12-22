@@ -1,0 +1,16 @@
+@model Article
+<article class="news-card h-100 @(Model.IsNew ? "is-new" : "")">
+    <div class="card-meta">
+        <a asp-page="/Rubrics/Info" asp-route-rubric="@Model.RubricName" class="rubric-link">@Model.RubricName</a>
+        @if (Model.IsNew) { <span class="badge-new">Нове</span> }
+    </div>
+    <h3 class="card-title"><a asp-page="/Articles/Details" asp-route-id="@Model.Id">@Model.Title</a></h3>
+    @if (!string.IsNullOrEmpty(Model.Lead))
+    {
+        <p class="card-lead">@Model.Lead</p>
+    }
+    <div class="card-foot">
+        <span>@Model.Author</span>
+        <span>@Model.PublishDate.Ua() · 👁 @Model.Views</span>
+    </div>
+</article>

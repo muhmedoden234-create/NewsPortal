@@ -1,0 +1,28 @@
+@page
+@{
+    ViewData["Title"] = "Контакти редакції";
+}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <h1 class="article-title">Контакти редакції</h1>
+        <div class="paper-card card"><div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Адреса</dt><dd class="col-sm-8">м. Конотоп, вул. Миру, 12, редакція NewsPortal</dd>
+                <dt class="col-sm-4">Телефон</dt><dd class="col-sm-8">+38 (054) 000-00-00</dd>
+                <dt class="col-sm-4">E-mail</dt><dd class="col-sm-8">redaktsiia@news.ua</dd>
+                <dt class="col-sm-4">Графік</dt><dd class="col-sm-8">Пн–Пт 9:00–18:00</dd>
+                <dt class="col-sm-4">Новина від читача</dt><dd class="col-sm-8">Надішліть опис події та фото на e-mail редакції.</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="side-block">
+            <div class="side-title">Як залишити коментар</div>
+            <ol class="small mb-0 ps-3">
+                <li><a asp-page="/Account/Register">Зареєструйтеся</a> або <a asp-page="/Account/Login">увійдіть</a>.</li>
+                <li>Відкрийте статтю в <a asp-page="/Articles/Index">стрічці</a>.</li>
+                <li>Напишіть коментар унизу сторінки й натисніть «Надіслати».</li>
+            </ol>
+        </div>
+    </div>
+</div>

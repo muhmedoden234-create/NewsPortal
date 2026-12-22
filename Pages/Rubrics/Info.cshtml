@@ -1,0 +1,69 @@
+@page "{rubric?}"
+@model NewsPortal.Pages.Rubrics.InfoModel
+@{
+    ViewData["Title"] = Model.Rubric?.Name ?? "Рубрику не знайдено";
+}
+@if (Model.Rubric == null)
+{
+    <div class="empty-box">
+        <div class="h4">Рубрики «@Model.Requested» не існує</div>
+        <p>Оберіть одну з наявних рубрик:</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+            @foreach (var r in Model.All)
+            {
+                <a class="rubric-chip" asp-page="Info" asp-route-rubric="@r.Name">@r.Name</a>
+            }
+        </div>
+    </div>
+}
+else
+{
+    var r = Model.Rubric;
+    var articles = r.Articles;
+    <div class="rubric-head">
+        <div class="kicker">Рубрика</div>
+        <h1>@r.Name</h1>
+        @if (!string.IsNullOrEmpty(r.Description)) { <p class="mb-1">@r.Description</p> }
+        <div class="small text-muted">
+            @articles.Count.ArticlesWord() · @articles.Sum(a => a.Views).ViewsText()
+            @if (articles.Any(a => a.IsNew)) { <span> · сьогодні: @articles.Count(a => a.IsNew)</span> }
+        </div>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-sm btn-red mt-2" asp-page="/Articles/Create" asp-route-rubricId="@r.Id">+ Стаття в цю рубрику</a>
+        }
+    </div>
+
+    @if (articles.Count == 0)
+    {
+        <div class="empty-box"><p class="mb-0">У цій рубриці ще немає статей.</p></div>
+    }
+    else
+    {
+        foreach (var a in articles) { a.Rubric = r; }
+        var lead = articles[0];
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <article class="lead-story">
+                    @if (lead.IsNew) { <span class="badge-new">Нове</span> }
+                    <h2><a asp-page="/Articles/Details" asp-route-id="@lead.Id">@lead.Title</a></h2>
+                    <p class="card-lead">@lead.Lead</p>
+                    <div class="card-foot"><span>@lead.Author</span><span>@lead.PublishDate.Ua() · 👁 @lead.Views</span></div>
+                </article>
+            </div>
+            <div class="col-lg-5">
+                <div class="side-block h-100">
+                    <div class="side-title">Інші статті рубрики</div>
+                    @foreach (var a in articles.Skip(1))
+                    {
+                        <a class="side-item" asp-page="/Articles/Details" asp-route-id="@a.Id">
+                            <span class="side-date">@a.PublishDate.Ua()@(a.IsNew ? " · Нове" : "")</span>
+                            <span>@a.Title</span>
+                        </a>
+                    }
+                    @if (articles.Count == 1) { <p class="small text-muted mb-0">Поки що це єдина стаття.</p> }
+                </div>
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model NewsPortal.Pages.Rubrics.DeleteModel
+@{
+    ViewData["Title"] = "Видалення рубрики";
+}
+<div class="section-head"><h1>Видалити рубрику?</h1></div>
+<div class="paper-card card"><div class="card-body p-4">
+    <p class="lead">Рубрика <strong>«@Model.Row.Name»</strong> – @Model.Row.ArticleCount.ArticlesWord().</p>
+    @if (Model.Row.ArticleCount > 0)
+    {
+        <div class="note note-err">Рубрику, у якій є статті, видалити не можна. Спочатку перенесіть статті в іншу рубрику.</div>
+        <a asp-page="Index" class="btn btn-outline-ink">Назад</a>
+    }
+    else
+    {
+        <form method="post">
+            <button type="submit" class="btn btn-danger">Так, видалити</button>
+            <a asp-page="Index" class="btn btn-outline-ink">Скасувати</a>
+        </form>
+    }
+</div></div>

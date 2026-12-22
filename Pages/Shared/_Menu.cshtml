@@ -1,0 +1,36 @@
+@model List<Rubric>
+@inject SignInManager<IdentityUser> SignInManager
+@{
+    var current = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    var currentRubric = ViewContext.RouteData.Values["rubric"]?.ToString();
+    string Active(string prefix) => current.StartsWith(prefix) ? "active" : "";
+}
+<nav class="navbar navbar-expand-lg news-nav">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu"
+                aria-expanded="false" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link @(current == "/Index" ? "active" : "")" asp-page="/Index">Головна</a></li>
+                <li class="nav-item"><a class="nav-link @Active("/Articles")" asp-page="/Articles/Index">Стрічка</a></li>
+                @foreach (var r in Model)
+                {
+                    <li class="nav-item">
+                        <a class="nav-link @(string.Equals(currentRubric, r.Name, StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                           asp-page="/Rubrics/Info" asp-route-rubric="@r.Name">@r.Name</a>
+                    </li>
+                }
+            </ul>
+            <ul class="navbar-nav nav-extra">
+                <li class="nav-item"><a class="nav-link @Active("/Rubrics/Index")" asp-page="/Rubrics/Index">Усі рубрики</a></li>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <li class="nav-item"><a class="nav-link @Active("/Comments")" asp-page="/Comments/My">Мої коментарі</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

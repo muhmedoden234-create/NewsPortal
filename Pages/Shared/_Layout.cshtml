@@ -1,0 +1,89 @@
+@inject Microsoft.Extensions.Options.IOptions<NewsOptions> NewsOptions
+@inject IRubricService RubricService
+@{
+    var siteName = NewsOptions.Value.SiteName;
+    var rubrics = await RubricService.GetAllAsync();
+}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – @siteName</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="site-header">
+        <div class="topbar">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="today">@DateTime.Today.UaFull()</span>
+                    <a class="top-link d-none d-md-inline" asp-page="/About">Про нас</a>
+                    <a class="top-link d-none d-md-inline" asp-page="/Contacts">Контакти</a>
+                </div>
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+        <div class="container masthead">
+            <a class="logo" asp-page="/Index">News<span>Portal</span></a>
+            <div class="tagline">Новини громади – щодня, коротко і по суті</div>
+        </div>
+        <partial name="_Menu" model="rubrics" />
+    </header>
+
+    @RenderSection("Header", required: false)
+
+    <div class="container flex-grow-1">
+        <main role="main" class="pb-5 pt-4">
+            @if (TempData["Message"] is string message)
+            {
+                <div class="note note-ok alert-dismissible fade show" role="alert">
+                    <strong>Готово.</strong> @message
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+                </div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="note note-err alert-dismissible fade show" role="alert">
+                    <strong>Увага.</strong> @error
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрити"></button>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer mt-auto">
+        <div class="container py-4">
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <div class="logo logo-sm">News<span>Portal</span></div>
+                    <p class="small mb-0">Новинний сайт: стрічка статей за рубриками, пошук, популярне та коментарі читачів.</p>
+                </div>
+                <div class="col-6 col-md-3 small">
+                    <div class="foot-title">Рубрики</div>
+                    @foreach (var r in rubrics.Take(5))
+                    {
+                        <a asp-page="/Rubrics/Info" asp-route-rubric="@r.Name">@r.Name</a><br />
+                    }
+                </div>
+                <div class="col-6 col-md-4 small">
+                    <div class="foot-title">Редакція</div>
+                    <a asp-page="/Articles/Index">Усі статті</a><br />
+                    <a asp-page="/About">Про видання</a><br />
+                    <a asp-page="/Contacts">Контакти редакції</a><br />
+                    &copy; @DateTime.Now.Year @siteName
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

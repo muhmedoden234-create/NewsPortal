@@ -1,0 +1,128 @@
+@page
+@model NewsPortal.Pages.Articles.IndexModel
+@{
+    ViewData["Title"] = "Стрічка новин";
+}
+<div class="section-head">
+    <h1>Стрічка новин</h1>
+    <div class="d-flex gap-2 flex-wrap">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Подання">
+            <a class="btn @(Model.TableView ? "btn-outline-ink" : "btn-ink")" asp-all-route-data="@Model.Route(page: Model.PageIndex, view: "cards")">Картки</a>
+            <a class="btn @(Model.TableView ? "btn-ink" : "btn-outline-ink")" asp-all-route-data="@Model.Route(page: Model.PageIndex, view: "table")">Таблиця</a>
+        </div>
+        <a class="btn btn-sm btn-outline-ink" asp-page-handler="Export" asp-all-route-data="@Model.Query.ToRouteData()">CSV</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="btn btn-sm btn-red" asp-page="Create">+ Нова стаття</a>
+        }
+    </div>
+</div>
+
+<form method="get" class="filter-bar row g-2 align-items-end mb-3">
+    @if (Model.TableView) { <input type="hidden" name="view" value="table" /> }
+    <div class="col-md-4">
+        <label class="form-label small" for="search">Пошук</label>
+        <input id="search" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="Заголовок, автор або лід…" />
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label small" for="rubricId">Рубрика</label>
+        <select id="rubricId" name="rubricId" asp-items="Model.RubricOptions" class="form-select form-select-sm">
+            <option value="">Усі</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label small" for="author">Автор</label>
+        <select id="author" name="author" asp-items="Model.AuthorOptions" class="form-select form-select-sm">
+            <option value="">Усі</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label class="form-label small" for="dateFrom">Не раніше</label>
+        <input id="dateFrom" name="dateFrom" type="date" value="@Model.DateFrom?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" />
+    </div>
+    <div class="col-6 col-md-2 d-flex flex-column gap-1">
+        <div class="form-check small mb-0">
+            <input class="form-check-input" type="checkbox" id="newOnly" name="newOnly" value="true" @(Model.NewOnly ? "checked" : "") />
+            <label class="form-check-label" for="newOnly">Лише сьогоднішні</label>
+        </div>
+        <div class="d-flex gap-1">
+            <button type="submit" class="btn btn-sm btn-ink flex-fill">Знайти</button>
+            @if (Model.HasFilters)
+            {
+                <a class="btn btn-sm btn-outline-ink" asp-page="Index" asp-route-view="@(Model.TableView ? "table" : null)" title="Скинути фільтри">✕</a>
+            }
+        </div>
+    </div>
+</form>
+
+<div class="d-flex justify-content-between align-items-center small text-muted mb-2 flex-wrap gap-2">
+    <span>Знайдено: <strong>@Model.Articles.TotalCount.ArticlesWord()</strong>@(Model.Articles.TotalPages > 1 ? $" · сторінка {Model.Articles.PageIndex} з {Model.Articles.TotalPages}" : "")</span>
+    @if (!Model.TableView)
+    {
+        <span class="sort-links">Сортувати:
+            <a asp-all-route-data="@Model.Route(sort: "")" class="@(string.IsNullOrEmpty(Model.Sort) ? "active" : "")">свіжі</a> ·
+            <a asp-all-route-data="@Model.Route(sort: "views_desc")" class="@(Model.Sort == "views_desc" ? "active" : "")">популярні</a> ·
+            <a asp-all-route-data="@Model.Route(sort: "title")" class="@(Model.Sort == "title" ? "active" : "")">за назвою</a>
+        </span>
+    }
+</div>
+
+@if (Model.Articles.Count == 0)
+{
+    <div class="empty-box">
+        <div class="h5">Нічого не знайдено</div>
+        <p class="mb-0">Змініть умови пошуку або <a asp-page="Index">перегляньте всю стрічку</a>.</p>
+    </div>
+}
+else if (Model.TableView)
+{
+    <div class="table-responsive">
+        <table class="table news-table align-middle">
+            <thead>
+                <tr>
+                    <th><a asp-all-route-data="@Model.Route(sort: Model.SortFor("title"))">Заголовок@(Model.SortIcon("title"))</a></th>
+                    <th><a asp-all-route-data="@Model.Route(sort: Model.SortFor("rubric"))">Рубрика@(Model.SortIcon("rubric"))</a></th>
+                    <th><a asp-all-route-data="@Model.Route(sort: Model.SortFor("author"))">Автор@(Model.SortIcon("author"))</a></th>
+                    <th><a asp-all-route-data="@Model.Route(sort: Model.SortFor("date"))">Дата@(Model.SortIcon("date"))</a></th>
+                    <th class="text-end"><a asp-all-route-data="@Model.Route(sort: Model.SortFor("views"))">Перегляди@(Model.SortIcon("views"))</a></th>
+                    @if (User.IsInRole("Admin")) { <th></th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Articles)
+                {
+                    <tr class="@(a.IsNew ? "row-new" : "")">
+                        <td>
+                            @if (a.IsNew) { <span class="badge-new">Нове</span> }
+                            <a asp-page="Details" asp-route-id="@a.Id" class="fw-semibold">@a.Title</a>
+                        </td>
+                        <td><a asp-page="/Rubrics/Info" asp-route-rubric="@a.RubricName" class="rubric-link">@a.RubricName</a></td>
+                        <td class="text-nowrap">@a.Author</td>
+                        <td class="text-nowrap">@a.PublishDate.Ua()</td>
+                        <td class="text-end">@a.Views.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("uk-UA"))</td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <td class="text-nowrap text-end">
+                                <a asp-page="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-ink">Змінити</a>
+                                <a asp-page="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-red">Видалити</a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var a in Model.Articles)
+        {
+            <div class="col"><partial name="_ArticleCard" model="a" /></div>
+        }
+    </div>
+}
+
+<div class="mt-4">
+    <partial name="_Pager" model="(Model.Articles.PageIndex, Model.Articles.TotalPages, (Func<int, Dictionary<string, string>>)(p => Model.Route(page: p)))" />
+</div>
